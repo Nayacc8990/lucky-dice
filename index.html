@@ -335,6 +335,37 @@ footer {
     </button>
 
 </div>
+<div class="game-panel" id="luckyNumberPanel">
+
+    <h2>🍀 LUCKY NUMBER</h2>
+    <p>Choose a number from 1 to 10</p>
+
+    <div id="luckyNumberResult" class="dice-result">❓</div>
+
+    <div>
+        <button class="choice-btn" onclick="chooseNumber(1)">1</button>
+        <button class="choice-btn" onclick="chooseNumber(2)">2</button>
+        <button class="choice-btn" onclick="chooseNumber(3)">3</button>
+        <button class="choice-btn" onclick="chooseNumber(4)">4</button>
+        <button class="choice-btn" onclick="chooseNumber(5)">5</button>
+        <button class="choice-btn" onclick="chooseNumber(6)">6</button>
+        <button class="choice-btn" onclick="chooseNumber(7)">7</button>
+        <button class="choice-btn" onclick="chooseNumber(8)">8</button>
+        <button class="choice-btn" onclick="chooseNumber(9)">9</button>
+        <button class="choice-btn" onclick="chooseNumber(10)">10</button>
+    </div>
+
+    <p id="luckyNumberMessage">Choose your lucky number!</p>
+
+    <button class="roll-btn" onclick="rollLuckyNumber()">
+        🍀 PICK NUMBER
+    </button>
+
+    <button class="withdraw" onclick="closeLuckyNumber()" style="margin-top:15px;width:100%">
+        BACK TO GAME CENTER
+    </button>
+
+</div>
 <h2 class="section-title">📜 GAME HISTORY</h2>
 
 <div class="history" id="history">
@@ -355,7 +386,6 @@ let selectedSide = "";
 function showPoints(type) {
     alert("Demo Points only. No real money is accepted or transferred.");
 }
-
 function play(name) {
     if (name === "Big / Small") {
         document.querySelector(".hero").style.display = "none";
@@ -366,10 +396,27 @@ function play(name) {
 
         document.querySelector(".games").style.display = "none";
         document.getElementById("bigSmallPanel").style.display = "block";
+        document.getElementById("luckyNumberPanel").style.display = "none";
 
         document.getElementById("bigSmallPanel").scrollIntoView({
             behavior: "smooth"
         });
+
+    } else if (name === "Lucky Number") {
+        document.querySelector(".hero").style.display = "none";
+
+        document.querySelectorAll(".section-title").forEach(el => {
+            el.style.display = "none";
+        });
+
+        document.querySelector(".games").style.display = "none";
+        document.getElementById("bigSmallPanel").style.display = "none";
+        document.getElementById("luckyNumberPanel").style.display = "block";
+
+        document.getElementById("luckyNumberPanel").scrollIntoView({
+            behavior: "smooth"
+        });
+
     } else {
         alert(name + " is coming soon!");
     }
@@ -445,7 +492,34 @@ setTimeout(() => {
 
     history.prepend(item);
 }
+let selectedNumber = "";
 
+function chooseNumber(number) {
+    selectedNumber = number;
+    document.getElementById("luckyNumberMessage").innerText =
+        "Your choice: " + number;
+}
+
+function rollLuckyNumber() {
+    if (!selectedNumber) {
+        alert("Please choose a number first!");
+        return;
+    }
+
+    let randomNumber = Math.floor(Math.random() * 10) + 1;
+
+    document.getElementById("luckyNumberResult").innerText =
+        "🍀 " + randomNumber;
+
+    document.getElementById("luckyNumberMessage").innerText =
+        selectedNumber == randomNumber
+        ? "CORRECT! 🎉"
+        : "Not matched. Try again!";
+}
+ function closeLuckyNumber() {
+    document.getElementById("luckyNumberPanel").style.display = "none";
+    closeGame();
+}
 function closeGame() {
     document.getElementById("bigSmallPanel").style.display = "none";
 
