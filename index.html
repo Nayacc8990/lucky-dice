@@ -394,8 +394,17 @@ function rollDice() {
     let dice2 = Math.floor(Math.random() * 6) + 1;
     let total = dice1 + dice2;
 
-    document.getElementById("diceResult").innerText =
-        "🎲 " + dice1 + " + 🎲 " + dice2;
+    const diceDisplay = document.getElementById("diceResult");
+
+diceDisplay.classList.remove("dice-rolling");
+void diceDisplay.offsetWidth;
+diceDisplay.classList.add("dice-rolling");
+
+diceDisplay.innerText = "🎲 " + dice1 + " + 🎲 " + dice2;
+
+setTimeout(() => {
+    diceDisplay.classList.remove("dice-rolling");
+}, 700);
 
     let actualSide = "";
 
