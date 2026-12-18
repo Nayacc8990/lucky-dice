@@ -342,9 +342,12 @@ function showPoints(type) {
 function play(name) {
     if (name === "Big / Small") {
         document.querySelector(".hero").style.display = "none";
-        document.querySelector(".section-title").style.display = "none";
-        document.querySelector(".games").style.display = "none";
 
+        document.querySelectorAll(".section-title").forEach(el => {
+            el.style.display = "none";
+        });
+
+        document.querySelector(".games").style.display = "none";
         document.getElementById("bigSmallPanel").style.display = "block";
 
         document.getElementById("bigSmallPanel").scrollIntoView({
@@ -355,15 +358,85 @@ function play(name) {
     }
 }
 
+function chooseSide(side) {
+    selectedSide = side;
+
+    document.getElementById("prediction").innerText =
+        "Your prediction: " + side;
+
+    document.getElementById("gameResult").innerText = "";
+}
+
+function rollDice() {
+    if (!selectedSide) {
+        alert("Please choose Big or Small first!");
+        return;
+    }
+
+    let dice1 = Math.floor(Math.random() * 6) + 1;
+    let dice2 = Math.floor(Math.random() * 6) + 1;
+    let total = dice1 + dice2;
+
+    document.getElementById("diceResult").innerText =
+        "🎲 " + dice1 + " + 🎲 " + dice2;
+
+    let actualSide = "";
+
+    if (total >= 8) {
+        actualSide = "Big";
+    } else if (total <= 6) {
+        actualSide = "Small";
+    } else {
+        actualSide = "Draw";
+    }
+
+    let message = actualSide === "Draw"
+        ? "DRAW! Total is 7."
+        : selectedSide === actualSide
+        ? "CORRECT! 🎉"
+        : "NOT MATCHED. Try again!";
+
+    document.getElementById("gameResult").innerHTML =
+        "Total: " + total + "<br>" +
+        "Result: " + actualSide + "<br>" + message;
+
+    let history = document.getElementById("history");
+
+    if (history.innerText === "No games played yet.") {
+        history.innerHTML = "";
+    }
+
+    let item = document.createElement("p");
+
+    item.style.padding = "8px 0";
+    item.style.borderBottom = "1px solid #333";
+
+    item.innerText =
+        "Dice: " + dice1 + " + " + dice2 +
+        " = " + total +
+        " | Prediction: " + selectedSide +
+        " | Result: " + actualSide;
+
+    history.prepend(item);
+}
+
 function closeGame() {
     document.getElementById("bigSmallPanel").style.display = "none";
 
     document.querySelector(".hero").style.display = "block";
-    document.querySelector(".section-title").style.display = "block";
-    document.querySelector(".games").style.display = "grid";
-}
 
-    
+    document.querySelectorAll(".section-title").forEach(el => {
+        el.style.display = "block";
+    });
+
+    document.querySelector(".games").style.display = "grid";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+   
 </script>
 
 </body>
