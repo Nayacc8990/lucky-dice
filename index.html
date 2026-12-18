@@ -158,7 +158,46 @@ footer {
     font-size: 12px;
     margin-top: 25px;
 }
+.game-panel {
+    display: none;
+    background: #151515;
+    border: 1px solid #c69b38;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+}
 
+.game-panel h2 {
+    color: #f4c75b;
+    margin-bottom: 15px;
+}
+
+.dice-result {
+    font-size: 55px;
+    margin: 20px;
+}
+
+.choice-btn {
+    background: #292929;
+    color: #f4c75b;
+    border: 1px solid #c69b38;
+    margin: 5px;
+    min-width: 100px;
+}
+
+.roll-btn {
+    width: 100%;
+    background: #c69b38;
+    color: black;
+    margin-top: 15px;
+}
+
+.result-text {
+    color: #f4c75b;
+    margin-top: 15px;
+    line-height: 1.7;
+}
 @media(max-width:400px) {
     .logo {font-size:19px;}
     .game {padding:18px 5px;}
@@ -248,7 +287,37 @@ footer {
     </div>
 
 </div>
+<div class="game-panel" id="bigSmallPanel">
 
+    <h2>🎲 BIG / SMALL</h2>
+
+    <p>Choose your prediction</p>
+
+    <button class="choice-btn" onclick="chooseSide('Small')">
+        SMALL (2–6)
+    </button>
+
+    <button class="choice-btn" onclick="chooseSide('Big')">
+        BIG (8–12)
+    </button>
+
+    <div class="dice-result" id="diceResult">
+        🎲 🎲
+    </div>
+
+    <p id="prediction">Please choose Big or Small</p>
+
+    <button class="roll-btn" onclick="rollDice()">
+        🎲 ROLL DICE
+    </button>
+
+    <div class="result-text" id="gameResult"></div>
+
+    <button class="withdraw" onclick="closeGame()" style="margin-top:15px;width:100%">
+        BACK TO GAME CENTER
+    </button>
+
+</div>
 <h2 class="section-title">📜 GAME HISTORY</h2>
 
 <div class="history" id="history">
@@ -264,13 +333,74 @@ footer {
 
 <script>
 let balance = 10000;
+let selectedSide = "";
 
 function showPoints(type) {
-    alert(type + " Points is a demo feature only. No real money is accepted or transferred.");
+    alert("Demo Points only. No real money is accepted or transferred.");
 }
 
 function play(name) {
-    alert(name + " Game will be available in the next update!");
+    if (name === "Big / Small") {
+        document.getElementById("bigSmallPanel").style.display = "block";
+        document.getElementById("bigSmallPanel").scrollIntoView({
+            behavior: "smooth"
+        });
+    } else {
+        alert(name + " is coming soon!");
+    }
+}
+
+function chooseSide(side) {
+    selectedSide = side;
+
+    document.getElementById("prediction").innerText =
+        "Your prediction: " + side;
+
+    document.getElementById("gameResult").innerText = "";
+}
+
+function rollDice() {
+    if (!selectedSide) {
+        alert("Please choose Big or Small first!");
+        return;
+    }
+
+    let dice1 = Math.floor(Math.random() * 6) + 1;
+    let dice2 = Math.floor(Math.random() * 6) + 1;
+    let total = dice1 + dice2;
+
+    document.getElementById("diceResult").innerText =
+        "🎲 " + dice1 + " + 🎲 " + dice2;
+
+    let actualSide = total >= 8 ? "Big" :
+                     total <= 6 ? "Small" : "Draw";
+
+    let message = actualSide === "Draw" ? "DRAW! Total is 7." :
+                  selectedSide === actualSide ? "CORRECT! 🎉" :
+                  "NOT MATCHED. Try again!";
+
+    document.getElementById("gameResult").innerHTML =
+        "Total: " + total + "<br>" +
+        "Result: " + actualSide + "<br>" + message;
+
+    let history = document.getElementById("history");
+
+    if (history.innerText === "No games played yet.") {
+        history.innerHTML = "";
+    }
+
+    let item = document.createElement("p");
+    item.style.padding = "8px 0";
+    item.style.borderBottom = "1px solid #333";
+    item.innerText = "Dice: " + dice1 + " + " + dice2 +
+        " = " + total + " | Prediction: " + selectedSide +
+        " | Result: " + actualSide;
+
+    history.prepend(item);
+}
+
+function closeGame() {
+    document.getElementById("bigSmallPanel").style.display = "none";
 }
 </script>
 
