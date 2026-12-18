@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUCKY DICE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #c99b35;
+}
+
+.logo {
+    color: #e8bd58;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.profile {
+    color: #e8bd58;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 35px 15px;
+    background: linear-gradient(145deg,#211a0a,#090909);
+    border: 1px solid #b68a32;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: #f4c75b;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #aaa;
+}
+
+.balance {
+    margin-top: 20px;
+    background: #171717;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.balance h2 {
+    color: #f4c75b;
+    margin-top: 8px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.deposit {
+    flex: 1;
+    background: #c69b38;
+    color: black;
+}
+
+.withdraw {
+    flex: 1;
+    background: #282828;
+    color: #f4c75b;
+    border: 1px solid #c69b38;
+}
+
+.section-title {
+    color: #f4c75b;
+    margin: 28px 0 15px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.game {
+    background: #151515;
+    border: 1px solid #393020;
+    padding: 22px 10px;
+    text-align: center;
+    border-radius: 13px;
+    transition: .2s;
+}
+
+.game:hover {
+    border-color: #e8bd58;
+    transform: translateY(-3px);
+}
+
+.game .icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.game h3 {
+    color: #e8bd58;
+    font-size: 15px;
+}
+
+.game p {
+    color: #888;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.history {
+    background: #151515;
+    padding: 18px;
+    border-radius: 12px;
+    color: #aaa;
+    min-height: 60px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #777;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width:400px) {
+    .logo {font-size:19px;}
+    .game {padding:18px 5px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎲 LUCKY DICE</div>
+    <div class="profile">👤 Guest</div>
+</header>
+
+<div class="container">
+
+<section class="hero">
+    <h1>LUCKY DICE</h1>
+    <p>WELCOME TO YOUR LUCKY WORLD</p>
+
+    <div class="balance">
+        <p>YOUR DEMO BALANCE</p>
+        <h2 id="balance">10,000 PTS</h2>
+
+        <div class="actions">
+            <button class="deposit" onclick="showPoints('Deposit')">
+                ＋ Deposit
+            </button>
+
+            <button class="withdraw" onclick="showPoints('Withdraw')">
+                − Withdraw
+            </button>
+        </div>
+    </div>
+</section>
+
+<h2 class="section-title">🎮 GAME CENTER</h2>
+
+<div class="games">
+
+    <div class="game" onclick="play('Big / Small')">
+        <div class="icon">🎲</div>
+        <h3>BIG / SMALL</h3>
+        <p>Dice Prediction</p>
+    </div>
+
+    <div class="game" onclick="play('Lucky Number')">
+        <div class="icon">🔢</div>
+        <h3>LUCKY NUMBER</h3>
+        <p>Number Game</p>
+    </div>
+
+    <div class="game" onclick="play('Odd / Even')">
+        <div class="icon">⚖️</div>
+        <h3>ODD / EVEN</h3>
+        <p>Number Challenge</p>
+    </div>
+
+    <div class="game" onclick="play('Dice Battle')">
+        <div class="icon">🎯</div>
+        <h3>DICE BATTLE</h3>
+        <p>Dice Challenge</p>
+    </div>
+
+    <div class="game" onclick="play('Lucky Wheel')">
+        <div class="icon">🎡</div>
+        <h3>LUCKY WHEEL</h3>
+        <p>Spin & Play</p>
+    </div>
+
+    <div class="game" onclick="play('Color Game')">
+        <div class="icon">🎨</div>
+        <h3>COLOR GAME</h3>
+        <p>Color Challenge</p>
+    </div>
+
+    <div class="game" onclick="play('Number Match')">
+        <div class="icon">💎</div>
+        <h3>NUMBER MATCH</h3>
+        <p>Match Numbers</p>
+    </div>
+
+    <div class="game" onclick="play('Card Guess')">
+        <div class="icon">🃏</div>
+        <h3>CARD GUESS</h3>
+        <p>Card Challenge</p>
+    </div>
+
+</div>
+
+<h2 class="section-title">📜 GAME HISTORY</h2>
+
+<div class="history" id="history">
+    No games played yet.
+</div>
+
+<footer>
+    © 2026 LUCKY DICE <br>
+    DEMO GAME PLATFORM
+</footer>
+
+</div>
+
+<script>
+let balance = 10000;
+
+function showPoints(type) {
+    alert(type + " Points is a demo feature only. No real money is accepted or transferred.");
+}
+
+function play(name) {
+    alert(name + " Game will be available in the next update!");
+}
+</script>
+
+</body>
+</html>
