@@ -202,6 +202,23 @@ footer {
     .logo {font-size:19px;}
     .game {padding:18px 5px;}
 }
+.dice-result {
+    font-size: 55px;
+    margin: 25px;
+    transition: transform 0.3s;
+}
+
+.dice-rolling {
+    animation: diceRoll 0.7s ease-in-out;
+}
+
+@keyframes diceRoll {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(90deg) scale(1.2); }
+    50% { transform: rotate(180deg) scale(0.8); }
+    75% { transform: rotate(270deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+}   
 </style>
 </head>
 
