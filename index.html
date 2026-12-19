@@ -698,25 +698,29 @@ function closeNumberMatch() {
     closeGame();
 }
 let wheelRotation = 0;
+let wheelRotation = 0;
+
 function spinWheel() {
     const prizes = [
-        "0x", "0x", "0x", "0x", "0x", "0x",
-        "1.5x", "1.5x", "1.5x",
-        "2x",
-        "3x",
-        "5x"
+        "0x", "1.5x", "0x", "2x",
+        "0x", "3x", "0x", "1.5x",
+        "0x", "5x", "0x", "1.5x"
     ];
 
     const randomIndex = Math.floor(Math.random() * prizes.length);
     const result = prizes[randomIndex];
-    wheelRotation += 1800 + (randomIndex * 30);
 
-document.getElementById("wheelResult").style.transform =
-    "rotate(" + wheelRotation + "deg)";
-    document.getElementById("wheelResult").innerText = "🎡 " + result;
+    const stopAngle = 360 - (randomIndex * 30 + 15);
+    const current = wheelRotation % 360;
+    const adjustment = (stopAngle - current + 360) % 360;
+
+    wheelRotation += 1800 + adjustment;
+
+    document.getElementById("wheelResult").style.transform =
+        "rotate(" + wheelRotation + "deg)";
 
     document.getElementById("wheelMessage").innerText =
-        "Your result: " + result;
+        "Demo Result: " + result;
 }
 
 function closeLuckyWheel() {
