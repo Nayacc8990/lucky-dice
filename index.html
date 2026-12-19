@@ -392,6 +392,47 @@ footer {
     </button>
 
 </div>
+<div class="game-panel" id="numberMatchPanel">
+
+    <h2>🎯 NUMBER MATCH</h2>
+    <p>Choose a number from 1 to 20</p>
+
+    <div id="numberMatchResult" class="dice-result">❓</div>
+
+    <div id="numberMatchChoices">
+        <button class="choice-btn" onclick="chooseMatchNumber(1)">1</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(2)">2</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(3)">3</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(4)">4</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(5)">5</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(6)">6</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(7)">7</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(8)">8</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(9)">9</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(10)">10</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(11)">11</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(12)">12</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(13)">13</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(14)">14</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(15)">15</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(16)">16</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(17)">17</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(18)">18</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(19)">19</button>
+        <button class="choice-btn" onclick="chooseMatchNumber(20)">20</button>
+    </div>
+
+    <p id="numberMatchMessage">Choose your number!</p>
+
+    <button class="roll-btn" onclick="rollNumberMatch()">
+        🎯 MATCH NUMBER
+    </button>
+
+    <button class="withdraw" onclick="closeNumberMatch()" style="margin-top:15px;width:100%">
+        BACK TO GAME CENTER
+    </button>
+
+</div>
 <h2 class="section-title">📜 GAME HISTORY</h2>
 
 <div class="history" id="history">
@@ -424,6 +465,7 @@ function play(name) {
     document.getElementById("bigSmallPanel").style.display = "none";
     document.getElementById("luckyNumberPanel").style.display = "none";
     document.getElementById("oddEvenPanel").style.display = "none";
+    document.getElementById("numberMatchPanel").style.display = "none";
 
     let panel = null;
 
@@ -433,6 +475,8 @@ function play(name) {
         panel = document.getElementById("luckyNumberPanel");
     } else if (name === "Odd / Even") {
         panel = document.getElementById("oddEvenPanel");
+    } else if (name === "Number Match") {
+        panel = document.getElementById("numberMatchPanel");
     }
 
     if (panel) {
@@ -572,6 +616,37 @@ function rollOddEven() {
 
 function closeOddEven() {
     document.getElementById("oddEvenPanel").style.display = "none";
+    closeGame();
+}
+let selectedMatchNumber = "";
+
+function chooseMatchNumber(number) {
+    selectedMatchNumber = number;
+
+    document.getElementById("numberMatchMessage").innerText =
+        "Your choice: " + number;
+}
+
+function rollNumberMatch() {
+    if (!selectedMatchNumber) {
+        alert("Please choose a number first!");
+        return;
+    }
+
+    let randomNumber = Math.floor(Math.random() * 20) + 1;
+
+    document.getElementById("numberMatchResult").innerText =
+        "🎯 " + randomNumber;
+
+    document.getElementById("numberMatchMessage").innerText =
+        selectedMatchNumber == randomNumber
+        ? "NUMBER MATCHED! 🎉"
+        : "NOT MATCHED! Try again.";
+
+}
+
+function closeNumberMatch() {
+    document.getElementById("numberMatchPanel").style.display = "none";
     closeGame();
 }
 function closeGame() {
