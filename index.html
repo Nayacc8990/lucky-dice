@@ -219,6 +219,34 @@ footer {
     75% { transform: rotate(270deg) scale(1.2); }
     100% { transform: rotate(360deg) scale(1); }
 }   
+#wheelResult {
+    width: 230px;
+    height: 230px;
+    margin: 25px auto;
+    border-radius: 50%;
+    border: 6px solid gold;
+    background: conic-gradient(
+        #222 0deg 30deg,
+        gold 30deg 60deg,
+        #222 60deg 90deg,
+        gold 90deg 120deg,
+        #222 120deg 150deg,
+        gold 150deg 180deg,
+        #222 180deg 210deg,
+        gold 210deg 240deg,
+        #222 240deg 270deg,
+        gold 270deg 300deg,
+        #222 300deg 330deg,
+        gold 330deg 360deg
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    transition: transform 4s cubic-bezier(.15,.75,.15,1);
+}
 </style>
 </head>
 
@@ -669,6 +697,7 @@ function closeNumberMatch() {
     document.getElementById("numberMatchPanel").style.display = "none";
     closeGame();
 }
+let wheelRotation = 0;
 function spinWheel() {
     const prizes = [
         "0x", "0x", "0x", "0x", "0x", "0x",
@@ -680,7 +709,10 @@ function spinWheel() {
 
     const randomIndex = Math.floor(Math.random() * prizes.length);
     const result = prizes[randomIndex];
+    wheelRotation += 1800 + (randomIndex * 30);
 
+document.getElementById("wheelResult").style.transform =
+    "rotate(" + wheelRotation + "deg)";
     document.getElementById("wheelResult").innerText = "🎡 " + result;
 
     document.getElementById("wheelMessage").innerText =
