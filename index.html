@@ -433,6 +433,24 @@ footer {
     </button>
 
 </div>
+<div class="game-panel" id="luckyWheelPanel">
+    <h2>🎡 LUCKY WHEEL</h2>
+    <p>Spin the wheel and have fun!</p>
+
+    <div id="wheelResult" class="dice-result">🎡</div>
+
+    <button class="roll-btn" onclick="spinWheel()">
+        🎡 SPIN WHEEL
+    </button>
+
+    <p id="wheelMessage">Ready to spin?</p>
+
+    <button class="withdraw"
+        onclick="closeLuckyWheel()"
+        style="margin-top:15px;width:100%">
+        BACK TO GAME CENTER
+    </button>
+</div>
 <h2 class="section-title">📜 GAME HISTORY</h2>
 
 <div class="history" id="history">
@@ -466,7 +484,7 @@ function play(name) {
     document.getElementById("luckyNumberPanel").style.display = "none";
     document.getElementById("oddEvenPanel").style.display = "none";
     document.getElementById("numberMatchPanel").style.display = "none";
-
+    document.getElementById("luckyWheelPanel").style.display = "none";
     let panel = null;
 
     if (name === "Big / Small") {
@@ -478,7 +496,9 @@ function play(name) {
     } else if (name === "Number Match") {
         panel = document.getElementById("numberMatchPanel");
     }
-
+    else if (name === "Lucky Wheel") {
+    panel = document.getElementById("luckyWheelPanel");
+}
     if (panel) {
         panel.style.display = "block";
         panel.scrollIntoView({ behavior: "smooth" });
@@ -647,6 +667,28 @@ function rollNumberMatch() {
 
 function closeNumberMatch() {
     document.getElementById("numberMatchPanel").style.display = "none";
+    closeGame();
+}
+function spinWheel() {
+    const prizes = [
+        "0x", "0x", "0x", "0x", "0x", "0x",
+        "1.5x", "1.5x", "1.5x",
+        "2x",
+        "3x",
+        "5x"
+    ];
+
+    const randomIndex = Math.floor(Math.random() * prizes.length);
+    const result = prizes[randomIndex];
+
+    document.getElementById("wheelResult").innerText = "🎡 " + result;
+
+    document.getElementById("wheelMessage").innerText =
+        "Your result: " + result;
+}
+
+function closeLuckyWheel() {
+    document.getElementById("luckyWheelPanel").style.display = "none";
     closeGame();
 }
 function closeGame() {
